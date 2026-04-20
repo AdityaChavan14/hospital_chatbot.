@@ -36,7 +36,7 @@ def chatbot(query):
 
     # if low confidence - fallback
     if score < 0.3:
-        return "Sorry, I couldn't understand that.
+        return "Sorry, I couldn't understand that."
 
     return df["answer"][index]
 
