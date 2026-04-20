@@ -17,7 +17,7 @@ X = vectorizer.fit_transform(df["question"])
 def chatbot(query):
     query = query.lower()
 
-    # 👋 Greeting (handle manually)
+# Greeting (handle manually)
     if any(word in query for word in ["hi", "hello", "hey"]):
         return "Hello! Welcome to our hospital. How can I assist you today?"
 
@@ -31,7 +31,13 @@ def chatbot(query):
     query_vec = vectorizer.transform([query])
     similarity = cosine_similarity(query_vec, X)
 
+    score = similarity.max()       #confidence score
     index = similarity.argmax()
+
+    # if low confidence - fallback
+    if score < 0.3:
+        return "Sorry, I couldn't understand that.
+
     return df["answer"][index]
 
 # Chat history
